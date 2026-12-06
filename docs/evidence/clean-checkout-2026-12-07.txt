@@ -1,0 +1,43 @@
+MAX1000 clean-checkout LED demo
+Run started 2026-12-07T00:06:41+01:00
+
+Checkout and environment
+------------------------
+Repository commit 2f102c1d9fca8861b5b02ec965eb54da9a774637
+Git status: ## HEAD (no branch)
+Host: Ubuntu 24.04.4 LTS, x86_64
+Quartus Prime Lite 20.1.0 Build 711
+RISC-V GCC 15.1.0 (g1b306039a), GNU Binutils 2.45
+Standalone Arduino CLI 1.6.0 (50a0e80da)
+Arduino IDE 2.3.6, bundled CLI 1.2.0
+
+FPGA compilation excerpt
+------------------------
+Info: Command: quartus_sh --flow compile picorv32__uart_bridge__sdram
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 105 warnings
+SOF SHA-256
+92a2fc2f7b1f444bf4cd32a415b68b490b7833e13035a33a4849f9d49202a260  build/fpga/output_files/picorv32__uart_bridge__sdram.sof
+
+UART readback excerpt
+---------------------
+Serial interface resolved to /dev/ttyUSB0. Test ran at 2,000,000 baud.
+CPU reset was asserted before the two writes and reads.
+BRAM[0x00003000] = 0x12345678
+BRAM[0x00003000] = 0xa5c35a7e
+
+Arduino build and hardware observation
+--------------------------------------
+Archive: build/boards-manager/max1000-riscv-0.2.0.tar.gz
+Index: http://127.0.0.1:8766/package_max1000_index.json
+Installed platform: max1000:riscv@0.2.0
+Board: max1000:riscv:max1000_riscv
+The operator confirmed that the bundled Max1000Led sketch built in the
+fresh Arduino CLI profile and that the IDE upload was completed.
+
+Expected after upload: LED1 (D2) and LED6 (D7) stay lit.
+Observed after upload: LED1 (D2) and LED6 (D7) stayed lit.
+The LED result was reported by the operator at the board.
+
+This record includes the FPGA build and UART log excerpts and the observed
+LED result. The IDE console and exact BIN checksum from this run are not
+included in this excerpt.
