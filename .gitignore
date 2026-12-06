@@ -1,0 +1,7 @@
+# Local toolchain checkouts and generated build files
+riscv-gnu-toolchain*/
+build/
+*.o
+*.elf
+*.bin
+*.map
