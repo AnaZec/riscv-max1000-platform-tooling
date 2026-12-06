@@ -23,3 +23,8 @@ recipe.output.save_file={build.project_name}.{build.variant}.bin
 
 recipe.size.pattern="{compiler.prefix}size" -A "{build.path}/{build.project_name}.elf"
 recipe.size.regex=^(?:\.text|\.rodata|\.data|\.sdata|\.eh_frame)\s+([0-9]+)
+
+# Arduino Upload delegates the transfer and verification to the host loader.
+max1000.loader.path={build.board.platform.path}/../../../../build/max1000_riscv_loader
+tools.max1000_uart.upload.pattern="{build.board.platform.path}/tools/upload_wrapper.sh" "{max1000.loader.path}" "{upload.port.address}" "{upload.speed}" "{build.path}/{build.project_name}.bin"
+pluggable_discovery.required=builtin:serial-discovery

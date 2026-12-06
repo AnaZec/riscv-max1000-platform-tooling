@@ -69,3 +69,19 @@ zero file bytes.
 
 BIN SHA-256 for the verified build
 `a535212d1ac7887cf2098a185e825820f9e62ab2e5f37d94340a85dbd7436bc3`.
+
+## Upload from Arduino IDE
+
+Set the IDE sketchbook location to this repository's `arduino/` directory.
+Build the [host UART loader](../docs/uart.md) and load the FPGA image from
+[board bring-up](../docs/board-bring-up.md). Open `Max1000Led.ino`, select
+**MAX1000** and the board's serial port, then click **Upload**.
+
+The IDE passes the generated BIN and selected port to `upload_wrapper.sh`.
+The loader transfers the image at 2,000,000 baud, verifies the BRAM
+readback, and releases CPU reset after a match.
+
+On 2026-12-06, the IDE reported
+`Verified 140 bytes at 0x00000000 and sent CPU reset release.`
+LED1 (`D2`) and LED6 (`D7`) stayed lit. In a separate simulated test,
+Arduino CLI reported a readback mismatch as an upload failure.

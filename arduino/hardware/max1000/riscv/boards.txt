@@ -4,3 +4,6 @@ max1000_riscv.build.core=arduino
 max1000_riscv.build.variant=max1000_riscv
 
 max1000_riscv.upload.maximum_size=12288
+max1000_riscv.upload.tool.serial=max1000_uart
+max1000_riscv.upload.speed=2000000
+max1000_riscv.upload.protocol=max1000_uart
