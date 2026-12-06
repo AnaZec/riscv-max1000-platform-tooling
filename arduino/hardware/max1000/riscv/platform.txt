@@ -1,2 +1,25 @@
 name=MAX1000 RISC-V Boards
 version=0.1.0
+
+compiler.prefix=/opt/riscv32/bin/riscv32-unknown-elf-
+compiler.arch.flags=-march=rv32i_zmmul -mabi=ilp32
+compiler.common.flags={compiler.arch.flags} -ffreestanding -O2 -Wall -Wextra
+compiler.defines=-DARDUINO={runtime.ide.version} -DARDUINO_{build.board} -DARDUINO_ARCH_{build.arch}
+
+# Share the verified bare-metal startup and linker script.
+max1000.firmware.path={build.board.platform.path}/../../../../firmware
+
+recipe.c.o.pattern="{compiler.prefix}gcc" {compiler.common.flags} -std=c11 {compiler.defines} {includes} -MMD -c "{source_file}" -o "{object_file}"
+recipe.cpp.o.pattern="{compiler.prefix}g++" {compiler.common.flags} -std=c++17 {compiler.defines} {includes} -MMD -c "{source_file}" -o "{object_file}"
+recipe.S.o.pattern="{compiler.prefix}gcc" {compiler.arch.flags} {compiler.defines} {includes} -MMD -c "{source_file}" -o "{object_file}"
+recipe.preproc.macros="{compiler.prefix}g++" {compiler.common.flags} -std=c++17 {compiler.defines} {includes} -E -CC -x c++ "{source_file}" -o "{preprocessed_file_path}"
+recipe.ar.pattern="{compiler.prefix}ar" rcs "{archive_file_path}" "{object_file}"
+
+recipe.hooks.linking.prelink.1.pattern="{compiler.prefix}gcc" {compiler.arch.flags} -c "{max1000.firmware.path}/init.S" -o "{build.path}/max1000-startup.o"
+recipe.c.combine.pattern="{compiler.prefix}g++" {compiler.arch.flags} -nostdlib -T "{max1000.firmware.path}/bram_sdram.lds" "-Wl,-Map,{build.path}/{build.project_name}.map" "{build.path}/max1000-startup.o" {object_files} "{archive_file_path}" -o "{build.path}/{build.project_name}.elf"
+recipe.objcopy.bin.pattern="{compiler.prefix}objcopy" -O binary "{build.path}/{build.project_name}.elf" "{build.path}/{build.project_name}.bin"
+recipe.output.tmp_file={build.project_name}.bin
+recipe.output.save_file={build.project_name}.{build.variant}.bin
+
+recipe.size.pattern="{compiler.prefix}size" -A "{build.path}/{build.project_name}.elf"
+recipe.size.regex=^(?:\.text|\.rodata|\.data|\.sdata|\.eh_frame)\s+([0-9]+)
