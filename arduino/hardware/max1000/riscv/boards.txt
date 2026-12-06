@@ -1,0 +1,4 @@
+max1000_riscv.name=MAX1000
+max1000_riscv.build.board=MAX1000_RISCV
+max1000_riscv.build.core=arduino
+max1000_riscv.build.variant=max1000_riscv

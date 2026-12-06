@@ -1,0 +1,2 @@
+name=MAX1000 RISC-V Boards
+version=0.1.0
